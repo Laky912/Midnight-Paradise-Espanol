@@ -428,9 +428,23 @@ def write_patch(output, scripts, translations, menus):
             lines += [f"translate spanish {unit['id']}:", "    " + render_say(unit["say"], target), ""]
             written += 1
         destination.write_text("\n".join(lines), encoding="utf-8")
+    ui = {
+        "Save": "Guardar", "Load": "Cargar", "Settings": "Ajustes",
+        "Gallery": "Galería", "Main Menu": "Menú principal", "About": "Acerca de",
+        "Help": "Ayuda", "Quit": "Salir", "Continue": "Continuar", "Back": "Atrás",
+        "Return": "Volver", "Yes": "Sí", "No": "No", "Cancel": "Cancelar",
+        "Confirm": "Confirmar", "History": "Historial", "Skip": "Omitir",
+        "Auto": "Automático", "Preferences": "Preferencias", "Window": "Ventana",
+        "Fullscreen": "Pantalla completa", "Music": "Música", "Sound": "Sonido",
+        "Volume": "Volumen", "Text Speed": "Velocidad del texto",
+        "Unseen Text": "Texto no visto", "After Choices": "Después de las elecciones",
+        "Transitions": "Transiciones",
+    }
     if menus:
         lines = ["translate spanish strings:", ""]
         for source in menus:
+            if source in ui:
+                continue
             target = translations.get(source)
             if target is not None:
                 lines += [f"    old {quote_rpy(source)}", f"    new {quote_rpy(target)}", ""]
