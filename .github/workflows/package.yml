@@ -1,12 +1,13 @@
-name: Validate translation builder
+name: Package Spanish translation patch
 
 on:
   push:
     branches: [main]
     paths:
-      - "build_translation.py"
-      - "Generar-Espanol.ps1"
+      - "game/**"
       - "install.ps1"
+      - "LEEME.txt"
+      - "README.md"
       - ".github/workflows/package.yml"
   workflow_dispatch:
 
@@ -14,22 +15,30 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  package:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Check Python syntax
-        run: python -m py_compile build_translation.py
-
-      - name: Verify project files
+      - name: Validate patch files
+        shell: bash
         run: |
-          test -f Generar-Espanol.ps1
+          test -f game/00_idioma_espanol.rpy
+          test -f game/tl/spanish/00_interfaz.rpy
           test -f install.ps1
-          test -f README.md
+          test -f LEEME.txt
+          count=$(grep -hE '^[[:space:]]*old "' game/tl/spanish/menus_*.rpy | wc -l)
+          echo "Translated menu entries: $count"
+          test "$count" -eq 709
+
+      - name: Create ZIP
+        run: zip -qr Midnight_Paradise_Espanol.zip game install.ps1 LEEME.txt README.md
+
+      - name: Upload patch artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Midnight-Paradise-Espanol
+          path: Midnight_Paradise_Espanol.zip
+          if-no-files-found: error
+          retention-days: 30
