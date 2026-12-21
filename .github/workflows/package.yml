@@ -30,7 +30,8 @@ jobs:
           test -f LEEME.txt
           count=$(grep -hE '^[[:space:]]*old "' game/tl/spanish/menus_*.rpy | wc -l)
           echo "Translated menu entries: $count"
-          test "$count" -eq 709
+          test "$count" -eq 708
+          grep -Fq 'old "Photos"' game/tl/spanish/00_interfaz.rpy
 
       - name: Create ZIP
         run: zip -qr Midnight_Paradise_Espanol.zip game install.ps1 LEEME.txt README.md
