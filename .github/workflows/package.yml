@@ -1,0 +1,52 @@
+name: Package Spanish patch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "game/**"
+      - "install.ps1"
+      - ".github/workflows/package.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build single ZIP
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp -r game dist/game
+          cp install.ps1 dist/install.ps1
+          cat > dist/LEEME.txt <<'EOF'
+          MIDNIGHT PARADISE — PARCHE DE ESPAÑOL
+          
+          Esta versión del proyecto es PARCIAL. Las cadenas que todavía no tienen traducción seguirán apareciendo en inglés.
+          
+          INSTALACIÓN:
+          1. Cierra el juego.
+          2. Descomprime este ZIP.
+          3. Abre PowerShell en la carpeta extraída.
+          4. Ejecuta:
+             .\install.ps1 -GameDirectory "C:\Ruta\A\Midnight Paradise"
+          
+          El instalador crea una copia de seguridad de los archivos de localización que reemplace.
+          No modifica archivos .rpa ni partidas guardadas.
+          EOF
+          cd dist
+          zip -r ../Midnight_Paradise_Espanol.zip game install.ps1 LEEME.txt
+
+      - name: Upload single ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: Midnight_Paradise_Espanol
+          path: Midnight_Paradise_Espanol.zip
+          if-no-files-found: error
+          retention-days: 30
