@@ -1,0 +1,22 @@
+MIDNIGHT PARADISE — PARCHE PARCIAL EN ESPAÑOL
+
+CONTENIDO DE ESTA VERSION
+- Interfaz general, ajustes, teléfono, mensajes y calendario.
+- 709 opciones de menú traducidas al español.
+- Archivo de activación del idioma español.
+
+IMPORTANTE
+Esta versión NO contiene la traducción completa de la historia ni de los diálogos.
+En el archivo RPA disponible se detectaron 165 guiones y 57.609 líneas de diálogo,
+pero esas líneas todavía no se han traducido. No se debe considerar una traducción
+completa.
+
+INSTALACIÓN
+1. Cierra Midnight Paradise.
+2. Descomprime este ZIP.
+3. Copia la carpeta "game" dentro de la carpeta principal del juego y permite
+   combinar carpetas.
+4. Conserva una copia de seguridad de cualquier archivo que se vaya a reemplazar.
+
+El parche no incluye ni modifica archivos RPA, imágenes, vídeos o partidas guardadas.
+Proyecto comunitario no oficial; no está afiliado ni respaldado por Lewdlab.
