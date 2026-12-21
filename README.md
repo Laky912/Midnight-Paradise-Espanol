@@ -1,43 +1,68 @@
 # Midnight Paradise — Español
 
-Proyecto comunitario de traducción para una instalación de PC de Midnight Paradise (Ren'Py).
+Proyecto comunitario para crear un parche de español de PC para Midnight Paradise (Ren'Py).
 
-## Estado real del proyecto
+## Estado
 
-**WIP — traducción parcial; NO es una traducción completa todavía.**
+**WIP — el parche completo se genera localmente desde los archivos de tu juego.**
 
-El material disponible hasta ahora permitió preparar una primera localización de interfaz. Los diálogos de historia, eventos, sandbox, escenas nocturnas, Elite y extras todavía necesitan extracción, traducción y pruebas. No se anuncia como completa ninguna entrega que deje textos en inglés.
+He validado el lector de los archivos que se compartieron en esta conversación: los dos RPA principales contienen 173 scripts compilados, con **57.950 unidades de diálogo** y **709 opciones de menú**. El generador de este repositorio reconstruye los identificadores de traducción de Ren'Py y traduce esos textos sin reemplazar los archivos originales del juego.
 
-## Qué contiene este repositorio
+El repositorio no contiene el juego ni sus archivos RPA. Por eso, GitHub no puede generar la traducción final por sí solo: el proceso debe leer los RPA de tu copia local.
 
-- `game/00_idioma_espanol.rpy`: selecciona español al iniciar.
-- `game/tl/spanish/00_interfaz.rpy`: primera parte de la interfaz y etiquetas comunes.
-- `install.ps1`: instala el parche en una copia local del juego y crea respaldo de los archivos que modifica.
-- GitHub Actions: empaqueta el contenido de `game/` en un único ZIP descargable.
+## Generar un único ZIP en Windows
 
-## Instalar el parche disponible
+Requisitos: Python 3.9 o superior y conexión a Internet.
 
-1. Cierra el juego.
-2. Descarga el ZIP de la última ejecución de GitHub Actions (Artifacts) o de Releases cuando haya una versión publicada.
-3. Descomprime el ZIP.
-4. Ejecuta PowerShell en la carpeta y usa:
+1. Descarga este repositorio con **Code → Download ZIP** y descomprímelo.
+2. Cierra Midnight Paradise.
+3. Abre PowerShell en la carpeta del repositorio.
+4. Ejecuta:
+
+   ```powershell
+   .\Generar-Espanol.ps1 -GameDirectory "C:\Ruta\A\Midnight Paradise"
+   ```
+
+   También puedes ejecutar `Generar-Espanol.ps1` sin parámetros y pegar la ruta cuando la solicite.
+
+5. El generador lee los archivos RPA/RPYC locales, traduce diálogos y menús, y crea:
+
+   `Midnight_Paradise_Espanol.zip`
+
+   El ZIP queda en la carpeta superior a la carpeta `game` del juego, junto a una carpeta de salida `Midnight_Paradise_Espanol`.
+
+La primera traducción puede tardar y el servicio gratuito de traducción puede aplicar límites de uso. El archivo `translation_cache.json` guarda el progreso para poder reanudar si se interrumpe. La caché no se incluye en el ZIP final.
+
+## Instalar el ZIP
+
+1. Descomprime `Midnight_Paradise_Espanol.zip`.
+2. Abre PowerShell en la carpeta extraída.
+3. Ejecuta:
 
    ```powershell
    .\install.ps1 -GameDirectory "C:\Ruta\A\Midnight Paradise"
    ```
 
-5. Abre el juego. Si una frase no está traducida, seguirá apareciendo en inglés.
+El instalador copia los archivos de idioma y crea una copia de seguridad de cualquier archivo de traducción que reemplace. No modifica archivos RPA ni partidas guardadas.
 
-El instalador no reemplaza archivos `.rpa` ni borra partidas guardadas.
+## Qué traduce
 
-## Cómo colaborar / aportar archivos
+- Diálogos de los scripts compilados disponibles.
+- Opciones de menú extraídas de los scripts.
+- Interfaz común, teléfono, calendario y etiquetas que estén presentes en las cadenas procesadas.
 
-No subas aquí archivos originales del juego, recursos gráficos, vídeos ni archivos `.rpa` completos. Son materiales del juego y no hacen falta para distribuir los archivos de localización. Para continuar la traducción se necesitan los textos extraídos y revisados, no redistribuir el juego.
+Los textos dentro de imágenes o vídeos no se traducen. La traducción automática debe revisarse en contexto; nombres propios, bromas, dobles sentidos y líneas con formato especial pueden necesitar correcciones.
 
-## Compatibilidad
+## Verificación sin traducir
 
-La localización usa el formato de traducciones de Ren'Py. La compatibilidad debe comprobarse en la versión concreta del juego; este repositorio todavía no ha sido probado con todos los archivos de tu instalación.
+Para contar los scripts, diálogos y menús detectados sin enviar texto al servicio externo:
 
-## Aviso
+```powershell
+py -3 .\build_translation.py --game-directory "C:\Ruta\A\Midnight Paradise" --dry-run
+```
+
+## Privacidad y distribución
+
+El generador procesa los RPA localmente y no los sube a GitHub. Para traducir el texto, envía fragmentos de diálogo al servicio web de Google Translate. El ZIP contiene únicamente los archivos de localización e instalador, no recursos originales del juego.
 
 Proyecto no oficial, hecho por fans. No está afiliado ni respaldado por Lewdlab. Midnight Paradise y sus recursos pertenecen a sus respectivos titulares.
