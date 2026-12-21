@@ -59,8 +59,6 @@ translate spanish strings:
     old "Personality"
     new "Personalidad"
 
-    old "Photos"
-    new "Fotos"
 
     old "Pinch her nipple"
     new "Pellizcarle el pezón"
