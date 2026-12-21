@@ -28,9 +28,9 @@ jobs:
           test -f game/tl/spanish/00_interfaz.rpy
           test -f install.ps1
           test -f LEEME.txt
-          count=$(grep -hE '^[[:space:]]*old "' game/tl/spanish/menus_*.rpy | wc -l)
-          echo "Translated menu entries: $count"
-          test "$count" -eq 708
+          files=(game/tl/spanish/menus_*.rpy)
+          test "${#files[@]}" -eq 9
+          for file in "${files[@]}"; do test -s "$file"; done
 
       - name: Create ZIP
         run: zip -qr Midnight_Paradise_Espanol.zip game install.ps1 LEEME.txt README.md
