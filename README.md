@@ -15,6 +15,7 @@ El repositorio contiene actualmente:
 - Partes de la historia principal con Kyle, Thorne y Mikey.
 - Conversaciones sobre Halo, desapariciones y las consecuencias de una operación con Kyle.
 - La infiltración en Harding Tower y la investigación que Connor lleva a cabo junto a Sofia.
+- **118 líneas narrativas nuevas en diez tandas** sobre la vigilancia de la alcaldesa Theresa Reed y la conversación de Connor con Natsuko.
 - Conversaciones de Ruby y Connor, la investigación del hospital y partes del rescate de Isabel.
 
 Los archivos de localización están en `game/tl/spanish/`. Los nuevos lotes narrativos conservan los identificadores de traducción de Ren'Py para que se correspondan con los guiones extraídos.
