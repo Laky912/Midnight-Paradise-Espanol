@@ -12,7 +12,9 @@ El repositorio contiene actualmente:
 - Teléfono, mensajes, contactos, fondos de pantalla y calendario.
 - **709 opciones de menú y decisiones** traducidas.
 - Lotes de diálogos narrativos de Celine, Melissa y Natsuko.
-- Partes de la historia principal con Kyle, Thorne, Mikey y la investigación de Halo.
+- Partes de la historia principal con Kyle, Thorne y Mikey.
+- Conversaciones sobre Halo, desapariciones y las consecuencias de una operación con Kyle.
+- La infiltración en Harding Tower y la investigación que Connor lleva a cabo junto a Sofia.
 - Conversaciones de Ruby y Connor, la investigación del hospital y partes del rescate de Isabel.
 
 Los archivos de localización están en `game/tl/spanish/`. Los nuevos lotes narrativos conservan los identificadores de traducción de Ren'Py para que se correspondan con los guiones extraídos.
