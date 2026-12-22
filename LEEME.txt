@@ -1,15 +1,19 @@
 MIDNIGHT PARADISE — PARCHE PARCIAL EN ESPAÑOL
 
 CONTENIDO DE ESTA VERSION
-- Interfaz general, ajustes, teléfono, mensajes y calendario.
-- 709 opciones de menú traducidas al español.
-- Archivo de activación del idioma español.
+- Interfaz general, ajustes, teléfono, mensajes, contactos y calendario.
+- 709 opciones de menú y decisiones.
+- Lotes narrativos de Celine, Melissa y Natsuko.
+- Partes de la historia principal con Kyle, Thorne y Mikey.
+- Investigación de Halo, escenas de Ruby y la misión del hospital/rescate.
 
 IMPORTANTE
-Esta versión NO contiene la traducción completa de la historia ni de los diálogos.
-En el archivo RPA disponible se detectaron 165 guiones y 57.609 líneas de diálogo,
-pero esas líneas todavía no se han traducido. No se debe considerar una traducción
-completa.
+Esta versión NO contiene la traducción completa de la historia.
+Del archivo RPA disponible se extrajeron 165 guiones y 57.609 unidades de diálogo;
+solo una parte se ha traducido. Muchos diálogos y rutas siguen en inglés.
+
+Algunas ramas se han omitido deliberadamente cuando incluyen contenido sexual
+explícito entre familiares o el diálogo explícito de una agresión sexual.
 
 INSTALACIÓN
 1. Cierra Midnight Paradise.
@@ -17,6 +21,7 @@ INSTALACIÓN
 3. Copia la carpeta "game" dentro de la carpeta principal del juego y permite
    combinar carpetas.
 4. Conserva una copia de seguridad de cualquier archivo que se vaya a reemplazar.
+5. Inicia el juego; el archivo 00_idioma_espanol.rpy activa el español.
 
 El parche no incluye ni modifica archivos RPA, imágenes, vídeos o partidas guardadas.
 Proyecto comunitario no oficial; no está afiliado ni respaldado por Lewdlab.
