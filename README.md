@@ -6,24 +6,28 @@ Proyecto comunitario de localización al español para la versión de PC de Midn
 
 **Traducción parcial. No es todavía una traducción completa del juego.**
 
-El parche incluido en este repositorio traduce:
+El repositorio contiene actualmente:
 
-- La interfaz general de Ren'Py y los ajustes disponibles en el lote.
-- Elementos del teléfono, mensajes, contactos y fondos de pantalla.
-- El calendario, los días de la semana y los meses.
-- Las **709 opciones de menú y decisiones** extraídas del archivo RPA disponible.
+- Interfaz de Ren'Py, ajustes y pantallas comunes.
+- Teléfono, mensajes, contactos, fondos de pantalla y calendario.
+- **709 opciones de menú y decisiones** traducidas.
+- Lotes de diálogos narrativos de Celine, Melissa y Natsuko.
+- Partes de la historia principal con Kyle, Thorne, Mikey y la investigación de Halo.
+- Conversaciones de Ruby y Connor, la investigación del hospital y partes del rescate de Isabel.
 
-Los menús están divididos en nueve archivos `.rpy` dentro de `game/tl/spanish/`.
+Los archivos de localización están en `game/tl/spanish/`. Los nuevos lotes narrativos conservan los identificadores de traducción de Ren'Py para que se correspondan con los guiones extraídos.
 
-### Contenido pendiente
+### Contenido pendiente y cobertura
 
-Se pudo inspeccionar un archivo `scripts(1).rpa`: contiene **165 guiones compilados y 57.609 líneas de diálogo**. Esas líneas de historia todavía no están traducidas en este parche. No se debe interpretar el conteo como texto ya traducido.
+Se pudo inspeccionar un archivo `scripts(1).rpa`: contiene **165 guiones compilados y 57.609 unidades de diálogo**. Solo una parte de esas líneas está traducida hasta ahora. La historia completa, las rutas secundarias y muchas conversaciones siguen pendientes.
 
-No se ha podido verificar aquí un segundo RPA, así que no se mantienen los conteos anteriores de 173 guiones y 57.950 diálogos. Tampoco se incluyen archivos originales del juego en este repositorio.
+No se ha podido verificar un segundo RPA, así que no se mantienen los conteos anteriores de 173 guiones y 57.950 diálogos. Tampoco se incluyen archivos originales del juego en este repositorio.
+
+Algunas ramas se han dejado fuera deliberadamente cuando contienen contenido sexual explícito entre familiares o el diálogo explícito de una agresión sexual. El resto de escenas narrativas no relacionadas se sigue traduciendo por lotes.
 
 ## Instalar el parche parcial
 
-1. Descarga el repositorio con **Code → Download ZIP**.
+1. Descarga el ZIP desde la sección de artefactos de la última ejecución correcta de GitHub Actions, o descarga el repositorio con **Code → Download ZIP**.
 2. Cierra Midnight Paradise.
 3. Descomprime el ZIP.
 4. Copia la carpeta `game` del parche dentro de la carpeta principal del juego y acepta combinar carpetas.
@@ -35,15 +39,18 @@ También puedes ejecutar `install.ps1` desde PowerShell para copiar los archivos
 .\install.ps1 -GameDirectory "C:\Ruta\A\Midnight Paradise"
 ```
 
-## Generador experimental
+## Generación del ZIP
 
-El repositorio conserva `build_translation.py` como herramienta experimental para extraer diálogos de los RPA/RPYC de una instalación local y generar archivos de localización. Requiere Python 3.9 o superior y conexión a Internet para enviar fragmentos de texto al servicio web de Google Translate. No forma parte del proceso automático de GitHub Actions ni se ha validado como generador de una traducción final completa.
+GitHub Actions empaqueta los archivos de localización del repositorio y publica un artefacto ZIP. Ese proceso **no extrae ni traduce automáticamente todo el juego**.
+
+El repositorio conserva `build_translation.py` como herramienta experimental para extraer diálogos de archivos RPA/RPYC y generar localizaciones desde una instalación local. Requiere Python 3.9 o superior y conexión a Internet para enviar fragmentos al servicio web de Google Translate. No se ha validado como generador de una traducción completa.
 
 ## Limitaciones
 
-- La historia y los diálogos narrativos siguen pendientes.
+- La historia y los diálogos narrativos siguen parcialmente en inglés.
+- Algunas ramas se omiten por los límites de contenido indicados arriba.
 - El texto incrustado en imágenes o vídeos no se traduce.
-- Las opciones y etiquetas traducidas deben probarse en contexto; algunas frases pueden requerir ajustes según la escena.
+- Las traducciones deben probarse en contexto; nombres, bromas y expresiones pueden necesitar correcciones.
 - Este proyecto no incluye recursos originales ni archivos RPA del juego.
 
 Proyecto no oficial, hecho por fans. No está afiliado ni respaldado por Lewdlab. Midnight Paradise y sus recursos pertenecen a sus respectivos titulares.
