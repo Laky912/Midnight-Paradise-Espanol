@@ -33,7 +33,7 @@ translate spanish mainstory_22_infiltration_office_1_741b3aaa:
     mc "(Es el momento perfecto para colarme en su oficina.)"
 
 translate spanish mainstory_22_infiltration_office_1_25ccfa36:
-    mc "(Traje mis ganzúas, así que esta puerta no será un pro-"
+    mc "(Traje mis ganzúas, así que esta puerta no será un pro-)"
 
 translate spanish mainstory_22_infiltration_office_1_cfa3fc22:
     mc "(-blema...)"
@@ -90,7 +90,7 @@ translate spanish mainstory_22_infiltration_office_1_0455dae4:
     mc "(Por ejemplo, cerrando la puerta.)"
 
 translate spanish mainstory_22_infiltration_office_1_a1a26e72:
-    sofia "¡Emil-{w} Connor!"
+    sofia "¡Emil-{w} Connor?!"
 
 translate spanish mainstory_22_infiltration_office_1_991718e4:
     mc "(¡Mierda!)"
